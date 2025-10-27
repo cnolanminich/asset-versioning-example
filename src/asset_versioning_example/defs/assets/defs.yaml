@@ -1,0 +1,66 @@
+type: asset_versioning_example.components.versioned_asset.VersionedAsset
+
+attributes:
+  asset_key: cleaned_customer_data
+  description: "Cleaned and validated customer data. Version history enables tracking data quality improvements over time."
+  kinds:
+    - python
+    - pandas
+  demo_mode: true
+  upstream_asset_keys:
+    - raw_customer_data
+
+---
+type: asset_versioning_example.components.versioned_asset.VersionedAsset
+
+attributes:
+  asset_key: customer_features
+  description: "Engineered features for ML models. Versioning tracks which feature engineering logic was applied to each dataset."
+  kinds:
+    - python
+    - pandas
+    - feature-engineering
+  demo_mode: true
+  upstream_asset_keys:
+    - cleaned_customer_data
+---
+
+type: asset_versioning_example.components.versioned_asset.VersionedAsset
+
+attributes:
+  asset_key: training_dataset
+  description: "ML training dataset with labels. Version history allows reproducing exact training data for any model version."
+  kinds:
+    - python
+    - pandas
+    - ml
+  demo_mode: true
+  upstream_asset_keys:
+    - customer_features
+
+---
+
+type: asset_versioning_example.components.versioned_asset.VersionedAsset
+
+attributes:
+  asset_key: model_predictions
+  description: "Model predictions and scores. Versioning enables full audit trail of prediction history and model performance over time."
+  kinds:
+    - python
+    - ml
+    - predictions
+  demo_mode: true
+  upstream_asset_keys:
+    - training_dataset
+
+---
+type: asset_versioning_example.components.versioned_asset.VersionedAsset
+
+attributes:
+  asset_key: raw_customer_data
+  description: "Raw customer data ingested from source systems. Each version represents a snapshot of the source data at the time of ingestion."
+  kinds:
+    - sql
+    - database
+  demo_mode: true
+  upstream_asset_keys: []

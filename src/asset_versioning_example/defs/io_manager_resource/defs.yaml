@@ -1,0 +1,5 @@
+type: asset_versioning_example.components.versioned_i_o_manager_resource.VersionedIOManagerResource
+
+attributes:
+  demo_mode: true
+  base_path: "data/versions"
